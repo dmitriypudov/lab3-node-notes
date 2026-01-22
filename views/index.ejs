@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Заметки — Node.js + Express + EJS + SQLite</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Заметки</h1>
+    <p class="muted">Node.js + Express + EJS + SQLite</p>
+
+    <form class="row" action="/notes" method="POST">
+      <input name="text" placeholder="Введите заметку..." maxlength="200" required />
+      <button type="submit">Добавить</button>
+    </form>
+
+    <ul class="list">
+      <% if (!notes || notes.length === 0) { %>
+        <li class="muted">Пока нет заметок</li>
+      <% } %>
+
+      <% (notes || []).forEach(n => { %>
+        <li class="item <%= n.done ? 'done' : '' %>">
+          <div class="left">
+            <form action="/notes/<%= n.id %>/toggle" method="POST">
+              <button class="small" type="submit"><%= n.done ? '↩' : '✓' %></button>
+            </form>
+            <span><%= n.text %></span>
+          </div>
+
+          <form action="/notes/<%= n.id %>/delete" method="POST">
+            <button class="danger small" type="submit">Удалить</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+</body>
+</html>
